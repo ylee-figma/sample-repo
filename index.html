@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simple Button Demo</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --accent: #6366f1;
+      --accent-hover: #4f46e5;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #1e293b, var(--bg));
+      color: var(--text);
+    }
+
+    .card {
+      background: var(--card);
+      padding: 3rem 3.5rem;
+      border-radius: 1rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      text-align: center;
+      max-width: 420px;
+      width: 90%;
+    }
+
+    h1 {
+      margin: 0 0 0.5rem;
+      font-size: 1.6rem;
+    }
+
+    p.subtitle {
+      margin: 0 0 2rem;
+      color: var(--muted);
+    }
+
+    button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 0.85rem 1.8rem;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 0.6rem;
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.2s ease;
+    }
+
+    button:hover { background: var(--accent-hover); }
+    button:active { transform: scale(0.96); }
+
+    #count {
+      margin-top: 1.75rem;
+      font-size: 1.05rem;
+      color: var(--muted);
+      min-height: 1.4em;
+    }
+
+    #count strong { color: var(--text); }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Simple Button Demo</h1>
+    <p class="subtitle">Click the button to see it in action.</p>
+    <button id="clickBtn" type="button">Click me</button>
+    <p id="count">You haven't clicked yet.</p>
+  </main>
+
+  <script>
+    const button = document.getElementById("clickBtn");
+    const output = document.getElementById("count");
+    let clicks = 0;
+
+    button.addEventListener("click", () => {
+      clicks += 1;
+      const label = clicks === 1 ? "time" : "times";
+      output.innerHTML = `You clicked <strong>${clicks}</strong> ${label}.`;
+    });
+  </script>
+</body>
+</html>
